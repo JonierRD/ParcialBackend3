@@ -1,0 +1,36 @@
+services:
+  - type: web
+    name: parcial-3-api
+    runtime: docker
+    plan: free
+    region: oregon
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/docs
+    autoDeploy: true
+    envVars:
+      - key: DB_HOST
+        value: kodama.proxy.rlwy.net
+      - key: DB_PORT
+        value: 24923
+      - key: DB_USERNAME
+        value: root
+      - key: DB_NAME
+        value: railway
+      - key: DB_SYNC
+        value: "false"
+      - key: DB_LOGGING
+        value: "false"
+      - key: DB_SSL
+        value: "false"
+      - key: JWT_SECRET
+        sync: false
+      - key: JWT_EXPIRES_IN
+        value: 1d
+      - key: ADMIN_NOMBRE
+        value: Administrador
+      - key: ADMIN_EMAIL
+        value: rendonchamorro@gmail.com
+      - key: ADMIN_PASSWORD
+        value: "123456"
+      - key: DB_PASSWORD
+        sync: false
